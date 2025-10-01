@@ -1,0 +1,75 @@
+<table style="margin-top: 75px;">
+  <tr>
+    <th>S NO</th>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Email</th>
+  </tr>
+
+  @for (ele of DataStore; track ele.id) {
+  <tr [style.background-color]="ele.id === 3 ? 'lightblue' : 'transparent'">
+    <td>{{ ele.id }}</td>
+    <td>{{ ele.name }}</td>
+    <td>{{ ele.phone }}</td>
+    <td>{{ ele.email }}</td>
+  </tr>
+  }
+</table>
+
+
+<!-- <h2 *ngIf="sai == 1 " style="text-align: center;">Hello Sai</h2> -->
+
+@if (sai == 1) {
+<h2 style="text-align: center;">Hello Sai</h2>
+}@else {
+<h2 style="text-align: center;">Who are you?</h2>
+}
+
+
+<h2 style="text-align: center;color: red;font-weight: bold;">///////////////////////////////////</h2>
+
+
+<!-- <table>
+  <tr>
+    <th>S NO</th>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Email</th>
+  </tr>
+
+  <tr *ngFor="let ele of this.DataStore">
+    <td>{{ ele.id }}</td>
+    <td>{{ ele.name }}</td>
+    <td>{{ ele.phone }}</td>
+    <td>{{ ele.email }}</td>
+  </tr>
+</table> -->
+
+
+<div class="row" style="overflow-x: hidden;">
+  <div class="col-md-4">
+    <form>
+      <select class="form-select form-select-sm" aria-label="Small select example" (change)="Btn($event)">
+        <option selected value="0">Open this select menu</option>
+        <option *ngFor="let ele of OptionList" [value]="ele.userId">{{ele.title}}</option>
+      </select>
+    </form>
+
+  </div>
+  <div class="col-md-4">
+
+    <table style="margin-top: 75px;" *ngIf="hidden">
+      <tr>
+        <th>S NO</th>
+        <th>Name</th>
+      </tr>
+      <tr *ngFor="let item of this.ElementList">
+        <td>{{item.userId}}</td>
+        <td>{{item.title}}</td>
+      </tr>
+    </table>
+
+  </div>
+
+  <div class="col-md-4"></div>
+</div>
